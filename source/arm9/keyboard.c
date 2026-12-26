@@ -354,13 +354,13 @@ Keyboard* keyboardInit(Keyboard* keyboard, int layer, BgType type, BgSize size, 
 	if(loadGraphics) {
 		u16* pal = keyboard->keyboardOnSub ? BG_PALETTE_SUB : BG_PALETTE;
 
-    u32 mapSize = 2048;
-    if(size == BgSize_T_512x256 || size == BgSize_T_256x512)
-      mapSize = 4096;
-    else if(size == BgSize_T_512x512)
-      mapSize = 8192;
-
-    dmaFillHalfWords(0, bgGetMapPtr(keyboard->background), mapSize);
+	    u32 mapSize = 2048;
+	    if(size == BgSize_T_512x256 || size == BgSize_T_256x512)
+	      mapSize = 4096;
+	    else if(size == BgSize_T_512x512)
+	      mapSize = 8192;
+	
+	    dmaFillHalfWords(0, bgGetMapPtr(keyboard->background), mapSize);
 
 		decompress(keyboard->tiles, bgGetGfxPtr(keyboard->background),  LZ77Vram);
 
